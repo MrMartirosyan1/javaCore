@@ -6,7 +6,7 @@ public class CompanyStorage {
     private int size = 0;
 
     public boolean add(Company company) {
-        if (getById(company.getCompanyId()) != null) {
+        if (find(company.getCompanyId()) != null) {
             return false;
         }
         if (size == companies.length) {
@@ -37,12 +37,20 @@ public class CompanyStorage {
         }
     }
 
-    public Company getById(String id) {
+    private Company find(String id) {
         for (int i = 0; i < size; i++) {
             if (companies[i].getCompanyId().equals(id)) {
                 return companies[i];
             }
         }
         return null;
+    }
+
+    public Company getById(String id) throws CompanyNotFoundException {
+        Company company = find(id);
+        if (company == null) {
+            throw new CompanyNotFoundException("Company with ID " + id + " not found.");
+        }
+        return company;
     }
 }
