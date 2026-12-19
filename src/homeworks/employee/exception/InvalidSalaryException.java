@@ -1,9 +1,9 @@
 package homeworks.employee.exception;
 
-public class InvalidSalaryException {
+public class InvalidSalaryException extends Exception {
 
-        public InvalidSalaryException(String message) {
-            super(message);
-        }
+    public InvalidSalaryException(String message) {
+        super(message);
     }
+}
 

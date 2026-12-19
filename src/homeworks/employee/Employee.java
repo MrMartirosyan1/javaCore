@@ -1,5 +1,7 @@
 package homeworks.employee;
 
+import homeworks.employee.exception.InvalidSalaryException;
+
 public class Employee {
 
     private String name;
@@ -16,7 +18,7 @@ public class Employee {
     }
 
     public Employee(String name, String surname, String employeeID, double salary,
-                    Company company, String position, Department department) {
+                    Company company, String position, Department department) throws InvalidSalaryException{
         this.name = name;
         this.surname = surname;
         this.employeeID = employeeID;
@@ -55,7 +57,7 @@ public class Employee {
         return salary;
     }
 
-    public void setSalary(double salary) {
+    public void setSalary(double salary)throws InvalidSalaryException {
         if (salary <= 0) {
             throw new InvalidSalaryException("Salary must be greater than 0.");
         }

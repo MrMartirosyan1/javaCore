@@ -1,5 +1,7 @@
 package homeworks.employee;
 
+import homeworks.employee.exception.*;
+
 import java.util.Scanner;
 
 public class EmployeeDemo {
@@ -126,7 +128,7 @@ public class EmployeeDemo {
             System.out.println("Error: Salary must be a number.");
         } catch (IllegalArgumentException e) {
             System.out.println("Error: Department does not exist.");
-        } catch (CompanyNotFoundException | DuplicateEmployeeException | InvalidSalaryException e) {
+        } catch (CompanyNotFoundException | DuplicateEmployeeException | InvalidSalaryException  e) {
             System.out.println("Error: " + e.getMessage());
         }
     }

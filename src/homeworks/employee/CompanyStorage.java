@@ -1,5 +1,7 @@
 package homeworks.employee;
 
+import homeworks.employee.exception.*;
+
 public class CompanyStorage {
 
     private Company[] companies = new Company[10];
